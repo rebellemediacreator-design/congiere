@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 30% 97%;
+    --foreground: 210 8% 20%;
+
+    --card: 45 20% 95%;
+    --card-foreground: 210 8% 20%;
+
+    --popover: 45 30% 97%;
+    --popover-foreground: 210 8% 20%;
+
+    --primary: 210 8% 20%;
+    --primary-foreground: 45 30% 97%;
+
+    --secondary: 150 8% 92%;
+    --secondary-foreground: 210 8% 20%;
+
+    --muted: 45 8% 91%;
+    --muted-foreground: 210 4% 46%;
+
+    --accent: 150 8% 92%;
+    --accent-foreground: 210 8% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 45 30% 97%;
+
+    --border: 45 10% 88%;
+    --input: 45 10% 88%;
+    --ring: 210 8% 20%;
+
+    --sage: 150 12% 82%;
+    --sage-foreground: 150 8% 36%;
+
+    --radius: 0.5rem;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-script: 'Allura', cursive;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.9;
+    letter-spacing: 0.015em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(150 12% 82% / 0.35);
+  }
+}
+
+/* Concierge Gateway — dark cinematic luxury theme */
+.concierge-gateway {
+  --concierge-bg: 220 15% 6%;
+  --concierge-wine: 348 35% 22%;
+  --concierge-bronze: 32 25% 52%;
+  --concierge-ivory: 40 30% 90%;
+  --concierge-border: 220 10% 16%;
+
+  position: relative;
+  min-height: 100dvh;
+  height: auto;
+  max-height: none;
+  background: 
+    radial-gradient(ellipse 80% 60% at 50% 40%, hsl(348 35% 12% / 0.25), transparent),
+    radial-gradient(ellipse 60% 50% at 80% 80%, hsl(32 25% 18% / 0.15), transparent),
+    hsl(var(--concierge-bg));
+  color: hsl(var(--concierge-ivory));
+  overflow: visible;
+}
+
+.concierge-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+.concierge-btn {
+  position: relative;
+  padding: 2rem 1.5rem;
+  border: 1px solid hsl(var(--concierge-border));
+  background: hsl(220 15% 8% / 0.6);
+  color: hsl(var(--concierge-ivory) / 0.7);
+  backdrop-filter: blur(8px);
+  transition: all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+  cursor: pointer;
+}
+
+.concierge-btn:hover {
+  border-color: hsl(var(--concierge-bronze) / 0.4);
+  color: hsl(var(--concierge-ivory));
+  background: hsl(220 15% 10% / 0.8);
+  box-shadow: 0 0 40px -10px hsl(var(--concierge-wine) / 0.2);
+}
+
+.concierge-btn-wide {
+  position: relative;
+  padding: 1.25rem 2rem;
+  border: 1px solid hsl(var(--concierge-border));
+  background: hsl(220 15% 8% / 0.6);
+  color: hsl(var(--concierge-ivory) / 0.7);
+  backdrop-filter: blur(8px);
+  transition: all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.concierge-btn-wide:hover {
+  border-color: hsl(var(--concierge-bronze) / 0.4);
+  color: hsl(var(--concierge-ivory));
+  background: hsl(220 15% 10% / 0.8);
+  box-shadow: 0 0 40px -10px hsl(var(--concierge-wine) / 0.2);
+}
+
+@layer utilities {
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
